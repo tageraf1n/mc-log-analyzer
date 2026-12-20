@@ -40,8 +40,9 @@
 .panel { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; }
 
 /* Input and file guide */
-.brand { font-size: 18px; font-weight: 600; gap: 12px; }
+.brand { min-height: 44px; font-size: 18px; font-weight: 600; gap: 12px; border-radius: 4px; }
 .brand svg { color: var(--mint); }
+.brand:focus-visible { color: var(--mint); }
 .privacy { color: var(--muted); font-size: 13px; }
 .control { gap: 24px; }
 .languages { padding: 4px; background: var(--panel); border: 1px solid var(--line); gap: 0; border-radius: 12px; }
@@ -80,7 +81,8 @@
 .paste-zone textarea { width: 100%; flex: 1; min-height: 176px; resize: vertical; font: 400 14px/24px var(--mono); color: var(--text); }
 .paste-zone:focus-within { border-color: var(--mint); }
 .paste-zone textarea:focus { outline: none; }
-.limits { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.accuracy-note { margin: 16px 20px 4px; color: var(--secondary); font-size: 14px; line-height: 20px; text-align: center; text-wrap: balance; }
+.limits { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 16px 16px; color: var(--muted); font-size: 13px; line-height: 20px; }
 .limits span + span::before { content: '·'; margin-right: 12px; }
 .input-panel [role=status]:not(:empty), .failure { padding: 0 20px 20px; text-align: center; font-size: 14px; }
 .failure { color: var(--red); overflow-wrap: anywhere; }
@@ -204,7 +206,8 @@
   .drop-zone h2 { font-size: 18px; }
   .buttons { gap: 8px; }
   .buttons .action { padding-inline: 12px; font-size: 13px; gap: 8px; }
-  .limits { flex-direction: column; gap: 0; padding: 12px; }
+  .accuracy-note { margin: 12px 12px 4px; }
+  .limits { flex-direction: column; gap: 0; padding: 0 12px 12px; }
   .limits span + span::before { display: none; }
   .guide dt, .guide dd, .guide details p { font-size: 14px; }
   .guide dt { overflow-wrap: anywhere; }
@@ -238,6 +241,7 @@
   transition: color 140ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease);
 }
 @media (hover: hover) {
+  .brand:hover { color: var(--mint); }
   .analyzer :is(.languages button, .mode)[aria-pressed=false]:hover, .guide summary:hover { color: var(--text); }
   .primary:enabled:hover { background-color: #9af0d0; }
   .secondary:enabled:hover { background-color: #33373b; }

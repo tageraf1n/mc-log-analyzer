@@ -131,7 +131,15 @@ export default function LogAnalyzer() {
   return <div className="analyzer">
     <header className="masthead">
       <div className="shell bar">
-        <div className="brand"><PromptMark />MC Log Analyzer</div>
+        <a className="brand" href={window.location.href}
+          aria-label={ru ? 'MC Log Analyzer — на главную' : 'MC Log Analyzer — Home'}
+          onClick={event => {
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            returnToForm()
+          }}>
+          <PromptMark />MC Log Analyzer
+        </a>
         <div className="control">
           <span className="privacy"><Icon name="lock" />{privacy}</span>
           <div className="languages" role="group" aria-label={ru ? 'Язык' : 'Language'}>
@@ -210,6 +218,9 @@ export default function LogAnalyzer() {
                 <button className="action primary" disabled={busy || !text.trim()} onClick={() => run()}>{runText}<Icon name="arrow"/></button>
               </div>
             </div>}
+            <p className="accuracy-note">{ru
+              ? 'По логу не всегда можно определить причину сбоя на 100%.'
+              : 'A log may not reveal the cause of a crash with 100% certainty.'}</p>
             <div className="limits">
               <span>{mode === 'file' ? (ru ? 'До 32 МиБ после распаковки' : 'Up to 32 MiB uncompressed') : (ru ? 'До 33 554 432 единиц UTF-16' : 'Up to 33,554,432 UTF-16 units')}</span>
               <span>{ru ? 'До 250 000 строк' : 'Up to 250,000 lines'}</span>
