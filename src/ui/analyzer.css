@@ -44,7 +44,9 @@
 .brand svg { color: var(--mint); }
 .brand:focus-visible { color: var(--mint); }
 .privacy { color: var(--muted); font-size: 13px; }
-.control { gap: 24px; }
+.control { gap: 12px; }
+.github-link { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }
+.github-link:focus-visible { background: var(--raised); }
 .languages { padding: 4px; background: var(--panel); border: 1px solid var(--line); gap: 0; border-radius: 12px; }
 .languages button { padding: 4px 12px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 20px; }
 .languages button[aria-pressed=true] { color: var(--text); background: #313439; }
@@ -192,6 +194,7 @@
   .bar { min-height: 60px; gap: 8px; }
   .brand { gap: 8px; font-size: 16px; }
   .brand svg { width: 24px; }
+  .control { gap: 6px; }
   .languages button { padding: 4px 8px; }
   .bar .privacy { display: none; }
   .analyzer footer { gap: 4px 12px; }
@@ -233,7 +236,9 @@
   .guide dt .mono { font-size: 13px; }
   .mode svg, .sample button svg, .buttons .secondary svg { display: none; }
   .mode { font-size: 12px; }
-  .brand { font-size: 15px; }
+  .brand { font-size: 15px; gap: 6px; }
+  .brand svg { width: 20px; }
+  .languages button { padding-inline: 6px; }
   .buttons .action { padding-inline: 8px; }
 }
 .analyzer button:disabled { opacity: .55; cursor: default; }
@@ -246,7 +251,7 @@
   .primary:enabled:hover { background-color: #9af0d0; }
   .secondary:enabled:hover { background-color: #33373b; }
   .drop-zone:not(:has(.secondary)):hover { border-color: #83938f; }
-  .sample .action:hover, .evidence-list button:enabled:hover { background: var(--raised); }
+  .github-link:hover, .sample .action:hover, .evidence-list button:enabled:hover { background: var(--raised); }
 }
 .input-panel .dragging { border-color: var(--mint); background: #182b25; }
 @media (prefers-reduced-motion: reduce) {

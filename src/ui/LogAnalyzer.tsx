@@ -4,7 +4,7 @@ import { localize } from '../analyzer'
 import { analyzeLog } from '../worker/client'
 import { localizeWorkerError } from '../worker/messages'
 import { LogViewer } from './LogViewer'
-import { Icon, LogFolder, PromptMark } from './Icons'
+import { GitHubMark, Icon, LogFolder, PromptMark } from './Icons'
 import { example, LogGuide, SampleLog } from './LogGuide'
 import './analyzer.css'
 
@@ -124,6 +124,9 @@ export default function LogAnalyzer() {
   }
 
   const privacy = ru ? 'Лог остаётся в браузере' : 'Your log stays in this browser'
+  const repositoryLabel = ru
+    ? 'Репозиторий проекта на GitHub (откроется в новой вкладке)'
+    : 'Project repository on GitHub (opens in a new tab)'
   const source = sample ? (ru ? 'Пример отчёта · Forge 1.20.1' : 'Sample report · Forge 1.20.1')
     : mode === 'file' ? file?.name : (ru ? 'Вставленный текст' : 'Pasted text')
   const runText = busy ? (ru ? 'Разбираем лог…' : 'Analyzing…') : (ru ? 'Разобрать лог' : 'Analyze log')
@@ -142,6 +145,10 @@ export default function LogAnalyzer() {
         </a>
         <div className="control">
           <span className="privacy"><Icon name="lock" />{privacy}</span>
+          <a className="github-link" href="https://github.com/tageraf1n/mc-log-analyzer"
+            target="_blank" rel="noopener noreferrer" aria-label={repositoryLabel} title={repositoryLabel}>
+            <GitHubMark />
+          </a>
           <div className="languages" role="group" aria-label={ru ? 'Язык' : 'Language'}>
             {(['ru', 'en'] as const).map(lang => <button key={lang} lang={lang}
               aria-pressed={lang === language} aria-label={lang === 'ru' ? 'Русский' : 'English'}
