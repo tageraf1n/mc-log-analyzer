@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 // Only public inputs belong here. Never copy repository history or arbitrary logs.
 const files = [
-  '.github/workflows/pages.yml', '.gitignore', 'README.md', 'DEPLOY-GITHUB.md',
+  '.github/workflows/pages.yml', '.gitignore', 'README.md', 'LICENSE',
   'package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'index.html',
   'src/main.tsx', 'src/App.tsx', 'src/index.css', 'src/types/index.ts',
   'src/analyzer/index.ts', 'src/analyzer/forge.ts', 'src/analyzer/error-catalog.json',
