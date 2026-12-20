@@ -1,0 +1,14 @@
+---- Minecraft Crash Report ----
+Description: Feature placement
+java.lang.NullPointerException: Cannot access block state
+    at net.dries007.tfc.common.blockentities.BarrelBlockEntity.updateRecipe(BarrelBlockEntity.java:12) ~[TerraFirmaCraft.jar%231!/:3.2.23]
+    at net.minecraft.world.level.levelgen.feature.Feature.place(Feature.java:20)
+
+-- Feature --
+Description: ResourceKey[minecraft:worldgen/placed_feature / example:patch]
+-- System Details --
+Minecraft Version: 1.20.1
+Java Version: 17.0.13
+Forge: net.minecraftforge:47.4.13
+Mod List:
+    TerraFirmaCraft.jar | TerraFirmaCraft | tfc | 3.2.23 | DONE

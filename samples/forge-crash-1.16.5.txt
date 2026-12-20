@@ -1,0 +1,15 @@
+---- Minecraft Crash Report ----
+Description: Rendering overlay
+net.minecraftforge.fml.config.ConfigFileTypeHandler$ConfigLoadingException: Failed loading config file abnormals_core-client.toml of type CLIENT for modid abnormals_core
+    at net.minecraftforge.fml.config.ConfigTracker.openConfig(ConfigTracker.java:10)
+Caused by: com.electronwill.nightconfig.core.io.ParsingException: Unexpected end of input
+    at com.electronwill.nightconfig.core.io.ParsingException.read(ParsingException.java:20)
+
+-- System Details --
+Minecraft Version: 1.16.5
+Operating System: Windows 7
+Java Version: 1.8.0_51
+Forge: net.minecraftforge:36.2.2
+Mod List:
+    abnormals_core.jar | Abnormals Core | abnormals_core | 3.1.1 | DONE
+    kiwi.jar | Kiwi | kiwi | 3.5.0 | DONE

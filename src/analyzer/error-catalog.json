@@ -1,0 +1,380 @@
+[
+  {
+    "category": "out-of-memory",
+    "markers": [
+      "OutOfMemoryError",
+      "Java heap space",
+      "GC overhead limit exceeded",
+      "Could not reserve enough space",
+      "insufficient memory for the Java Runtime"
+    ],
+    "severity": "fatal",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Не хватает памяти",
+      "en": "Out of memory"
+    },
+    "summary": {
+      "ru": "Java не смогла выделить память.",
+      "en": "Java could not allocate memory."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте свободную память и параметр -Xmx. Оставьте память для ОС.",
+        "en": "Check free memory and -Xmx. Leave memory for the OS."
+      }
+    ]
+  },
+  {
+    "category": "java-version",
+    "markers": [
+      "UnsupportedClassVersionError",
+      "unsupported class file major version",
+      "compiled by a more recent version",
+      "requires Java (?:version )?\\d+"
+    ],
+    "severity": "fatal",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Несовместимая Java",
+      "en": "Incompatible Java"
+    },
+    "summary": {
+      "ru": "Версия Java не подходит для игры или мода.",
+      "en": "The Java version is incompatible with the game or a mod."
+    },
+    "fixes": [
+      {
+        "ru": "Выберите в лаунчере версию Java, которую требует сборка.",
+        "en": "Select the Java version required by the modpack in the launcher."
+      }
+    ]
+  },
+  {
+    "category": "disk-or-permission",
+    "markers": [
+      "AccessDeniedException",
+      "Permission denied",
+      "No space left on device",
+      "disk (?:is )?full",
+      "Access is denied"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Ошибка доступа к диску",
+      "en": "Disk access error"
+    },
+    "summary": {
+      "ru": "Операция с файлом не удалась.",
+      "en": "A file operation failed."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте свободное место и права на папку игры.",
+        "en": "Check disk space and game directory permissions."
+      }
+    ]
+  },
+  {
+    "category": "duplicate-mod",
+    "markers": [
+      "duplicate(?:d)? mods?",
+      "DuplicateMods?Exception",
+      "Found duplicate (?:plugins|IDs)",
+      "multiple versions of (?:the )?mod"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Дубликат мода",
+      "en": "Duplicate mod"
+    },
+    "summary": {
+      "ru": "Загрузчик нашёл несколько копий мода.",
+      "en": "The loader found multiple copies of a mod."
+    },
+    "fixes": [
+      {
+        "ru": "Оставьте в mods одну совместимую версию.",
+        "en": "Keep one compatible version in the mods folder."
+      }
+    ],
+    "culpritExtractor": "duplicate mod(?: id)?[: ]+([\\w-]+)"
+  },
+  {
+    "category": "wrong-loader",
+    "markers": [
+      "wrong (?:mod )?loader",
+      "incompatible mod loader",
+      "not a (?:valid )?(?:fabric|forge|neoforge|quilt) mod",
+      "(?:made|built|designed) for (?:fabric|forge|neoforge|quilt)",
+      "requires (?:fabricloader|quilt_loader).{0,80}missing",
+      "is a (?:Fabric|Forge|NeoForge|Quilt) mod and cannot",
+      "not compatible with (?:Fabric|Forge|NeoForge|Quilt) Loader",
+      "(?:fabric|forge|neoforge|quilt) mod (?:on|in) (?:fabric|forge|neoforge|quilt)"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Другой загрузчик",
+      "en": "Wrong mod loader"
+    },
+    "summary": {
+      "ru": "Мод рассчитан на другой загрузчик.",
+      "en": "A mod targets a different loader."
+    },
+    "fixes": [
+      {
+        "ru": "Скачайте мод для своего загрузчика и версии Minecraft.",
+        "en": "Download the mod for your loader and Minecraft version."
+      }
+    ]
+  },
+  {
+    "category": "missing-dependency",
+    "markers": [
+      "missing (?:or unsupported )?(?:mandatory |required )?dependenc(?:y|ies)",
+      "requires?.{0,300}(?:missing|not installed|not found|absent)",
+      "depends on.{0,200}missing",
+      "Actual version: .?\\[MISSING\\]",
+      "MissingModsException",
+      "missing (?:mandatory |required )?mods?\\b",
+      "requires.{0,200}which is not present"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Нет зависимости",
+      "en": "Missing dependency"
+    },
+    "summary": {
+      "ru": "Не найден обязательный мод или библиотека.",
+      "en": "A required mod or library is missing."
+    },
+    "fixes": [
+      {
+        "ru": "Установите зависимость указанной версии для своего загрузчика.",
+        "en": "Install the required dependency version for your loader."
+      }
+    ],
+    "culpritExtractor": "(?:Mod ID:|dependency:|which is missing:|requires (?:.{1,240}?\\bof mod [^(]{1,120}\\(|(?:any version|version .{1,100}?) of (?!mod\\b)|(?!(?:version|any|mod)\\b|\\d)))[ '\"\\[]*([\\w.-]+)"
+  },
+  {
+    "category": "mod-version-conflict",
+    "markers": [
+      "incompatible mod set",
+      "incompatible mods found",
+      "requires.{0,240}(?:but only|currently|wrong version|but a different)",
+      "version conflict",
+      "incompatible with mod"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Конфликт версий",
+      "en": "Version conflict"
+    },
+    "summary": {
+      "ru": "Версии компонентов сборки несовместимы.",
+      "en": "Installed component versions are incompatible."
+    },
+    "fixes": [
+      {
+        "ru": "Сверьте требуемые версии модов, игры и загрузчика.",
+        "en": "Check the required mod, game and loader versions."
+      }
+    ]
+  },
+  {
+    "category": "mixin-error",
+    "markers": [
+      "InvalidInjectionException",
+      "Mixin apply failed",
+      "MixinApplyError",
+      "InvalidMixinException",
+      "@(?:Patch|ModifyArg).{0,300}(?:target.*not found|could not find|cannot find|no targets)",
+      "critical injection failure",
+      "Mixin apply for mod [\\w.-]+ failed"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Сбой Mixin",
+      "en": "Mixin failure"
+    },
+    "summary": {
+      "ru": "Мод не смог изменить целевой код.",
+      "en": "A mod failed to patch its target."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте версию мода и конфликты с другими модами, меняющими тот же код.",
+        "en": "Check the mod version and other mods patching the same code."
+      }
+    ],
+    "culpritExtractor": "(?:from mod |apply for mod |apply failed for mod |\\b(?=[\\w-]+\\.mixins?\\.json))([\\w-]+)"
+  },
+  {
+    "category": "missing-class",
+    "markers": [
+      "NoClassDefFoundError",
+      "ClassNotFoundException"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Класс не найден",
+      "en": "Missing class"
+    },
+    "summary": {
+      "ru": "Java не смогла загрузить класс.",
+      "en": "Java could not load a class."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте наличие и версию библиотеки с этим классом.",
+        "en": "Check that the library providing this class is present and compatible."
+      }
+    ],
+    "culpritExtractor": "(?:NoClassDefFoundError|ClassNotFoundException):\\s*([\\w.$/]+)"
+  },
+  {
+    "category": "corrupted-save",
+    "markers": [
+      "corrupt(?:ed)? (?:world|chunk|save|region)",
+      "failed to (?:read|load) (?:chunk|level.dat)",
+      "RegionFileCorruptedException"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Ошибка чтения мира",
+      "en": "World read error"
+    },
+    "summary": {
+      "ru": "Данные мира могут быть повреждены.",
+      "en": "World data may be damaged."
+    },
+    "fixes": [
+      {
+        "ru": "Скопируйте папку мира и проверьте последнюю резервную копию.",
+        "en": "Copy the world folder and check your latest backup."
+      }
+    ]
+  },
+  {
+    "category": "graphics-driver",
+    "markers": [
+      "GLFW error 6554[23]",
+      "driver does not appear to support OpenGL",
+      "Pixel format not accelerated",
+      "OpenGL is not supported"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Ошибка OpenGL",
+      "en": "OpenGL error"
+    },
+    "summary": {
+      "ru": "Игра не смогла запустить графическую подсистему.",
+      "en": "The game could not initialize graphics."
+    },
+    "fixes": [
+      {
+        "ru": "Обновите драйвер видеокарты и проверьте поддержку OpenGL.",
+        "en": "Update the GPU driver and check OpenGL support."
+      }
+    ]
+  },
+  {
+    "category": "shader-error",
+    "markers": [
+      "(?:failed to|could not|couldn.t) (?:compile|load|link) (?:the )?shader",
+      "shader compilation (?:failed|error)"
+    ],
+    "severity": "error",
+    "confidence": 0.96,
+    "title": {
+      "ru": "Ошибка шейдера",
+      "en": "Shader error"
+    },
+    "summary": {
+      "ru": "Шейдер не загрузился.",
+      "en": "A shader failed to load."
+    },
+    "fixes": [
+      {
+        "ru": "Отключите набор шейдеров и проверьте запуск.",
+        "en": "Disable the shader pack and retry."
+      }
+    ]
+  },
+  {
+    "category": "mixin-error",
+    "markers": [
+      "Invalid mixin entry type"
+    ],
+    "severity": "warning",
+    "confidence": 0.95,
+    "title": {
+      "ru": "Предупреждение Mixin",
+      "en": "Mixin warning"
+    },
+    "summary": {
+      "ru": "В описании мода неверно указан Mixin.",
+      "en": "The mod metadata contains an invalid Mixin entry."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте обновления указанного мода.",
+        "en": "Check for updates to the listed mod."
+      }
+    ],
+    "culpritExtractor": "The mod \"([^\"]+)\""
+  },
+  {
+    "category": "missing-dependency",
+    "markers": [
+      "ModResolutionException",
+      "ModLoadingException"
+    ],
+    "severity": "error",
+    "confidence": 0.55,
+    "title": {
+      "ru": "Ошибка загрузки модов",
+      "en": "Mod loading error"
+    },
+    "summary": {
+      "ru": "Возможно, отсутствует зависимость.",
+      "en": "A dependency may be missing."
+    },
+    "fixes": [
+      {
+        "ru": "Сверьте зависимости и версии модов с требованиями сборки.",
+        "en": "Check mod dependencies and versions against the pack requirements."
+      }
+    ]
+  },
+  {
+    "category": "unknown",
+    "markers": [],
+    "severity": "warning",
+    "confidence": 0,
+    "title": {
+      "ru": "Причина не определена",
+      "en": "Unknown cause"
+    },
+    "summary": {
+      "ru": "Недостаточно данных для точного диагноза.",
+      "en": "There is insufficient evidence for a diagnosis."
+    },
+    "fixes": [
+      {
+        "ru": "Проверьте строки исключения и полный журнал запуска.",
+        "en": "Check the exception details and full startup log."
+      }
+    ]
+  }
+]

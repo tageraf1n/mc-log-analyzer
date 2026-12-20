@@ -1,0 +1,14 @@
+node_modules
+dist/
+.run/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.log
+!samples/fabric-latest-1.21.11.log
+/test-logs/
+/github-export/
+.DS_Store
